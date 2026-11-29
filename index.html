@@ -29,7 +29,7 @@
 <header class="sticky top-0 z-50 border-b border-white/10 bg-[#070A12]/85 backdrop-blur-xl">
 <div class="max-w-[1400px] mx-auto px-5 sm:px-8 h-[68px] flex items-center justify-between">
 <div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-white text-black grid place-items-center font-black text-[11px]">RM</div><div><div class="text-[13px] font-bold tracking-[0.18em]">RAMONE MIAMI</div><div class="text-[10px] tracking-[0.12em] text-white/40">MIRAMAR • BRICKELL • LAS OLAS • PALM BEACHES</div></div></div>
-<div class="flex items-center gap-3"><a href="tel:9546962732" class="hidden sm:inline-flex rounded-full bg-[#22D3EE] text-black px-5 py-2.5 text-[13px] font-bold">954-696-2732</a><a href="#form" class="rounded-full bg-white text-black px-5 py-2.5 text-[13px] font-bold">Book a Call</a></div>
+<div class="flex items-center gap-3"><a href="tel:9546962732" class="hidden sm:inline-flex rounded-full bg-[#22D3EE] text-black px-5 py-2.5 text-[13px] font-bold">954-696-2732</a><a href="#form" class="rm-bookcall rounded-full bg-white text-black px-5 py-2.5 text-[13px] font-bold">Book a Call</a></div>
 </div>
 </header>
 
@@ -287,6 +287,8 @@ document.querySelectorAll('#reels-grid a').forEach(el=>observer.observe(el));
 
 <!-- Ramone Miami full-page hamburger menu -->
 <style>
+
+@media (max-width:480px){a.rm-bookcall{font-size:0!important;line-height:1!important;padding:11px 14px!important}a.rm-bookcall::before{content:"\260E";font-size:19px;font-weight:700;color:#000}}
 #rmnav-btn{position:fixed;bottom:20px;right:20px;z-index:99998;width:52px;height:52px;border-radius:50%;background:#0a0e14;border:2px solid #22c3e6;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 #rmnav-btn span{display:block;width:22px;height:2.5px;background:#fff;border-radius:2px}
 #rmnav{position:fixed;inset:0;z-index:99999;background:linear-gradient(180deg,#0b0f16,#05070a);display:none;overflow-y:auto;padding:26px 20px 40px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
