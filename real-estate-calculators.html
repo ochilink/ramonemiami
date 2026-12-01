@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Free real estate calculators from Ramone Miami — estimate your mortgage payment, buying power, and seller net proceeds. South Florida focused." />
+<link rel="icon" href="data:," />
+<title>Real Estate Calculators — Ramone Miami</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f6f7f8;
+    --card:#ffffff;
+    --ink:#111111;
+    --ink-2:#3d444b;
+    --muted:#6b757d;
+    --line:#e3e7ea;
+    --line-strong:#cfd6da;
+    --cyan:#22c3e6;
+    --cyan-dark:#0e7f9c;
+    --cyan-soft:#e8f8fc;
+    --black:#0a0a0a;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(10,20,30,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c0e10;
+      --bg-soft:#121517;
+      --card:#15191c;
+      --ink:#f2f5f6;
+      --ink-2:#c8d0d4;
+      --muted:#98a3a9;
+      --line:#262c30;
+      --line-strong:#333c41;
+      --cyan-soft:#0d2b34;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px}
+  .wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+  @media (max-width:560px){.wrap{width:calc(100% - 32px)}}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    background:var(--black);
+    color:#fff;
+    border-bottom:3px solid var(--cyan);
+  }
+  .header-inner{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    padding:16px 0;
+  }
+  .wordmark{
+    font-family:"Instrument Serif",Georgia,serif;
+    font-size:30px;line-height:1;letter-spacing:.2px;
+    text-decoration:none;color:#fff;white-space:nowrap;
+  }
+  .wordmark em{font-style:italic;color:var(--cyan)}
+  .wordmark-sub{
+    display:block;font-family:"Inter",sans-serif;font-size:10.5px;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:#aeb8bd;margin-top:5px;
+  }
+  .header-spacer{flex:1}
+  .header-phone{
+    color:#fff;text-decoration:none;font-weight:700;font-size:16px;
+    display:inline-flex;align-items:center;gap:8px;padding:10px 6px;min-height:44px;
+  }
+  .header-phone svg{flex:none}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    text-decoration:none;font-weight:700;font-size:15px;
+    padding:12px 20px;border-radius:999px;border:1px solid transparent;
+    min-height:48px;cursor:pointer;transition:transform .12s ease, background .12s ease, border-color .12s ease;
+    text-align:center;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-cyan{background:var(--cyan);color:#06222b}
+  .btn-cyan:hover{background:#4ad0ee}
+  .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+  .btn-outline:hover{border-color:#fff}
+  .btn-dark{background:var(--black);color:#fff}
+  @media (prefers-color-scheme: dark){.btn-dark{background:#fff;color:#0a0a0a}}
+  .btn-dark:hover{opacity:.88}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:52px 0 10px}
+  .hero h1{
+    font-family:"Instrument Serif",Georgia,serif;font-weight:400;
+    font-size:clamp(42px,7vw,68px);line-height:1.02;margin:0 0 14px;letter-spacing:-.01em;
+  }
+  .hero h1 em{font-style:italic;color:var(--cyan-dark)}
+  @media (prefers-color-scheme: dark){.hero h1 em{color:var(--cyan)}}
+  .hero p.lede{font-size:19px;color:var(--ink-2);max-width:680px;margin:0}
+  .hero-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip-link{
+    text-decoration:none;font-weight:600;font-size:14.5px;
+    border:1px solid var(--line-strong);border-radius:999px;padding:11px 16px;min-height:44px;
+    display:inline-flex;align-items:center;gap:8px;background:var(--card);
+  }
+  .chip-link:hover{border-color:var(--cyan);color:var(--cyan-dark)}
+  @media (prefers-color-scheme: dark){.chip-link:hover{color:var(--cyan)}}
+  .chip-link .num{
+    width:22px;height:22px;border-radius:50%;background:var(--cyan);color:#06222b;
+    display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;flex:none;
+  }
+
+  /* ---------- Calculator cards ---------- */
+  .calc{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);margin:34px 0;overflow:hidden;
+  }
+  .calc-head{padding:26px 28px 0}
+  .calc-head h2{
+    font-family:"Instrument Serif",Georgia,serif;font-weight:400;
+    font-size:clamp(28px,4vw,36px);line-height:1.1;margin:0 0 6px;
+  }
+  .calc-head p{margin:0;color:var(--muted);font-size:15.5px;max-width:640px}
+  .calc-body{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:0;margin-top:22px;
+  }
+  @media (max-width:820px){.calc-body{grid-template-columns:1fr}}
+  .inputs{padding:6px 28px 28px;display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;align-content:start}
+  @media (max-width:520px){.inputs{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field.full{grid-column:1 / -1}
+  .field label{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--ink-2)}
+  .field .hint{font-size:12.5px;color:var(--muted);margin-top:1px}
+  .input-wrap{position:relative;display:flex;align-items:center}
+  .input-wrap .prefix,.input-wrap .suffix{
+    position:absolute;font-weight:600;color:var(--muted);font-size:15px;pointer-events:none;
+  }
+  .input-wrap .prefix{left:13px}
+  .input-wrap .suffix{right:13px}
+  .input-wrap input,.field select{
+    width:100%;font:inherit;font-size:16.5px;font-weight:600;color:var(--ink);
+    background:var(--bg);border:1.5px solid var(--line-strong);border-radius:10px;
+    padding:11px 13px;outline:none;appearance:none;
+  }
+  .input-wrap.has-prefix input{padding-left:28px}
+  .input-wrap.has-suffix input{padding-right:32px}
+  .input-wrap input:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px var(--cyan-soft)}
+  .field select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%236b757d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;cursor:pointer;
+  }
+  .derived{
+    font-size:14px;color:var(--ink-2);background:var(--bg-soft);border:1px dashed var(--line-strong);
+    border-radius:10px;padding:10px 13px;
+  }
+  .derived strong{color:var(--ink)}
+  .text-btn{
+    background:none;border:none;color:var(--cyan-dark);font:inherit;font-size:12.5px;font-weight:700;
+    cursor:pointer;padding:4px 0;min-height:32px;text-align:left;text-decoration:underline;text-underline-offset:3px;
+  }
+  @media (prefers-color-scheme: dark){.text-btn{color:var(--cyan)}}
+
+  .results{
+    background:var(--bg-soft);border-left:1px solid var(--line);
+    padding:24px 28px 28px;display:flex;flex-direction:column;gap:0;
+  }
+  @media (max-width:820px){.results{border-left:none;border-top:1px solid var(--line)}}
+  .results h3{margin:0 0 6px;font-size:12.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .big-number{
+    font-family:"Instrument Serif",Georgia,serif;font-size:clamp(40px,5.5vw,52px);line-height:1.05;margin:2px 0 2px;
+  }
+  .big-label{font-size:14px;color:var(--muted);margin-bottom:16px}
+  .breakdown{list-style:none;margin:6px 0 0;padding:0;width:100%}
+  .breakdown li{
+    display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+    padding:9px 0;border-top:1px solid var(--line);font-size:15px;
+  }
+  .breakdown li span:first-child{color:var(--ink-2)}
+  .breakdown li span:last-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .breakdown li.total{border-top:2px solid var(--ink);padding-top:12px;margin-top:4px}
+  .breakdown li.total span:first-child{color:var(--ink);font-weight:700}
+  .breakdown li.total span:last-child{font-size:19px;color:var(--cyan-dark)}
+  @media (prefers-color-scheme: dark){.breakdown li.total span:last-child{color:var(--cyan)}}
+  .results .note{font-size:13px;color:var(--muted);margin:14px 0 0}
+  .bar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:14px 0 4px;background:var(--line);width:100%}
+  .bar i{display:block;height:100%}
+  .bar .b-pi{background:var(--cyan)}
+  .bar .b-tax{background:#111111}
+  @media (prefers-color-scheme: dark){.bar .b-tax{background:#e8edef}}
+  .bar .b-ins{background:#8a97a0}
+  .bar .b-hoa{background:#c9d4da}
+  .bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);width:100%}
+  .bar-legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+
+  /* ---------- Disclaimer / CTA / Footer ---------- */
+  .disclaimer{
+    border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-soft);
+    padding:20px 24px;font-size:14px;color:var(--ink-2);margin:8px 0 34px;
+  }
+  .disclaimer strong{color:var(--ink)}
+  .cta{
+    background:var(--black);color:#fff;border-radius:var(--radius);
+    padding:38px 32px;text-align:center;margin-bottom:44px;border-bottom:4px solid var(--cyan);
+  }
+  .cta h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(30px,4.5vw,42px);margin:0 0 10px;line-height:1.1}
+  .cta h2 em{font-style:italic;color:var(--cyan)}
+  .cta p{color:#c3ccd1;margin:0 auto 24px;max-width:520px;font-size:16.5px}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .site-footer{background:var(--black);color:#d6dde1;margin-top:0}
+  .footer-inner{padding:34px 0 30px}
+  .footer-links{
+    display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;margin-bottom:20px;
+  }
+  .footer-links a{
+    color:#eef3f5;text-decoration:none;font-size:14.5px;font-weight:600;
+    padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px;
+  }
+  .footer-links a:hover{color:var(--cyan);text-decoration:underline;text-underline-offset:4px}
+  .footer-meta{text-align:center;font-size:13.5px;color:#98a3a9;line-height:1.7}
+  .footer-meta a{color:#eef3f5;font-weight:600}
+  .footer-meta a:hover{color:var(--cyan)}
+  :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+  @media print{
+    .site-header,.cta,.hero-links{display:none}
+    .calc{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="https://ramonemiami.com/">Ramone <em>Miami</em>
+      <span class="wordmark-sub">Realtor® · United Realty Group</span>
+    </a>
+    <div class="header-spacer"></div>
+    <a class="header-phone" href="tel:+19546962732" aria-label="Call Ramone Miami at 954-696-2732">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="#22c3e6"/></svg>
+      954-696-2732
+    </a>
+    <a class="btn btn-cyan" href="https://appointments.ramonewalker.com/">Book a Consultation</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Real Estate <em>Calculators</em></h1>
+    <p class="lede">Free tools to estimate your payment, your buying power, and what you keep when you sell — South Florida focused.</p>
+    <nav class="hero-links" aria-label="Jump to a calculator">
+      <a class="chip-link" href="#mortgage"><span class="num">1</span> Mortgage Payment</a>
+      <a class="chip-link" href="#affordability"><span class="num">2</span> Home Affordability</a>
+      <a class="chip-link" href="#seller"><span class="num">3</span> Seller Net Proceeds</a>
+    </nav>
+  </section>
+
+  <!-- ============ 1. MORTGAGE PAYMENT ============ -->
+  <section class="calc" id="mortgage" aria-labelledby="mortgage-title">
+    <div class="calc-head">
+      <h2 id="mortgage-title">Mortgage Payment Calculator</h2>
+      <p>See the full monthly payment — not just principal &amp; interest. Florida property taxes and insurance are in there, because down here they matter.</p>
+    </div>
+    <div class="calc-body">
+      <form class="inputs" id="mortgage-form" autocomplete="off">
+        <div class="field">
+          <label for="m-price">Home price</label>
+          <div class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="m-price" inputmode="decimal" min="0" step="1000" value="450000" /></div>
+        </div>
+        <div class="field">
+          <label for="m-down-pct">Down payment</label>
+          <div class="input-wrap has-suffix"><input type="number" id="m-down-pct" inputmode="decimal" min="0" max="100" step="0.5" value="20" /><span class="suffix">%</span></div>
+          <div class="derived">That&rsquo;s <strong id="m-down-dollar">$90,000</strong> down</div>
+        </div>
+        <div class="field">
+          <label for="m-rate">Interest rate</label>
+          <div class="input-wrap has-suffix"><input type="number" id="m-rate" inputmode="decimal" min="0" step="0.125" value="7" /><span class="suffix">%</span></div>
+        </div>
+        <div class="field">
+          <label for="m-term">Loan term</label>
+          <select id="m-term">
+            <option value="30" selected>30 years</option>
+            <option value="20">20 years</option>
+            <option value="15">15 years</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="m-taxes">Property taxes (per year)</label>
+          <div class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="m-taxes" inputmode="decimal" min="0" step="50" value="4950" /></div>
+          <span class="hint">Defaults to 1.1% of the home price and follows it until you edit it.</span>
+          <button type="button" class="text-btn" id="m-taxes-reset" hidden>Reset taxes to 1.1% of price</button>
+        </div>
+        <div class="field">
+          <label for="m-insurance">Homeowners insurance (per year)</label>
+          <div class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="m-insurance" inputmode="decimal" min="0" step="50" value="3600" /></div>
+        </div>
+        <div class="field">
+          <label for="m-hoa">HOA / condo fees (per month)</label>
+          <div class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="m-hoa" inputmode="decimal" min="0" step="10" value="0" /></div>
+        </div>
+      </form>
+      <div class="results" aria-live="polite">
+        <h3>Your monthly payment</h3>
+        <div class="big-number" id="m-total">$0</div>
+        <div class="big-label">total per month</div>
+        <div class="bar" aria-hidden="true">
+          <i class="b-pi" id="bar-pi"></i><i class="b-tax" id="bar-tax"></i><i class="b-ins" id="bar-ins"></i><i class="b-hoa" id="bar-hoa"></i>
+        </div>
+        <div class="bar-legend" aria-hidden="true">
+          <span><i class="dot" style="background:var(--cyan)"></i>Principal &amp; interest</span>
+          <span><i class="dot" style="background:#8a97a0"></i>Taxes / insurance / HOA</span>
+        </div>
+        <ul class="breakdown">
+          <li><span>Loan amount</span><span id="m-loan">$0</span></li>
+          <li><span>Principal &amp; interest</span><span id="m-pi">$0</span></li>
+          <li><span>Property taxes</span><span id="m-tax-mo">$0</span></li>
+          <li><span>Homeowners insurance</span><span id="m-ins-mo">$0</span></li>
+          <li><span>HOA / condo fees</span><span id="m-hoa-out">$0</span></li>
+          <li class="total"><span>Total monthly payment</span><span id="m-total-2">$0</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. AFFORDABILITY ============ -->
+  <section class="calc" id="affordability" aria-labelledby="affordability-title">
+    <div class="calc-head">
+      <h2 id="affordability-title">Home Affordability Calculator</h2>
+      <p>What lenders look at first: your housing payment against your income and debts — the 28% / 36% rules — with South Florida taxes and insurance already backed out.</p>
+    </div>
+    <div class="calc-body">
+      <form class="inputs" id="affordability-form" autocomplete="off">
+        <div class="field">
+          <label for="a-income">Gross annual income</label>
+          <div class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="a-income" inputmode="decimal" min="0" step="1000" value="120000" /></div>
+          <span class="hint">Before taxes — salary plus other steady income.</span>
+        </div>
+        <div class="field">
+          <label for="a-debts">Monthly debts</label>
+          <div class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="a-debts" inputmode="decimal" min="0" step="25" value="500" /></div>
+          <span class="hint">Car payments, credit card minimums, student loans — not rent or utilities.</span>
+        </div>
+        <div class="field">
+          <label for="a-down">Down payment saved</label>
+          <div class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="a-down" inputmode="decimal" min="0" step="1000" value="50000" /></div>
+        </div>
+        <div class="field">
+          <label for="a-rate">Interest rate</label>
+          <div class="input-wrap has-suffix"><input type="number" id="a-rate" inputmode="decimal" min="0" step="0.125" value="7" /><span class="suffix">%</span></div>
+        </div>
+        <div class="field">
+          <label for="a-term">Loan term</label>
+          <select id="a-term">
+            <option value="30" selected>30 years</option>
+            <option value="20">20 years</option>
+            <option value="15">15 years</option>
+          </select>
+        </div>
+      </form>
+      <div class="results" aria-live="polite">
+        <h3>Estimated max home price</h3>
+        <div class="big-number" id="a-price">$0</div>
+        <div class="big-label">with your down payment included</div>
+        <ul class="breakdown">
+          <li><span>Max monthly housing payment</span><span id="a-max-payment">$0</span></li>
+          <li><span>Principal &amp; interest budget</span><span id="a-pi-budget">$0</span></li>
+          <li><span>Est. taxes &amp; insurance in that payment</span><span id="a-ti">$0</span></li>
+          <li><span>Max loan amount</span><span id="a-loan">$0</span></li>
+          <li><span>Down payment</span><span id="a-down-out">$0</span></li>
+          <li class="total"><span>Estimated max home price</span><span id="a-price-2">$0</span></li>
+        </ul>
+        <p class="note" id="a-rule-note">Based on the lower of 28% of gross monthly income for housing, or 36% minus your other debts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. SELLER NET PROCEEDS ============ -->
+  <section class="calc" id="seller" aria-labelledby="seller-title">
+    <div class="calc-head">
+      <h2 id="seller-title">Seller Net Proceeds Calculator</h2>
+      <p>The sale price isn&rsquo;t what you walk away with. Here&rsquo;s the number that actually lands in your pocket after the mortgage, commission, and closing costs.</p>
+    </div>
+    <div class="calc-body">
+      <form class="inputs" id="seller-form" autocomplete="off">
+        <div class="field">
+          <label for="s-price">Sale price</label>
+          <div class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="s-price" inputmode="decimal" min="0" step="1000" value="450000" /></div>
+        </div>
+        <div class="field">
+          <label for="s-payoff">Mortgage payoff balance</label>
+          <div class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="s-payoff" inputmode="decimal" min="0" step="1000" value="250000" /></div>
+          <span class="hint">What you still owe — check your latest statement for the payoff figure.</span>
+        </div>
+        <div class="field">
+          <label for="s-commission">Total commission</label>
+          <div class="input-wrap has-suffix"><input type="number" id="s-commission" inputmode="decimal" min="0" step="0.25" value="6" /><span class="suffix">%</span></div>
+        </div>
+        <div class="field">
+          <label for="s-closing">Seller closing costs</label>
+          <div class="input-wrap has-suffix"><input type="number" id="s-closing" inputmode="decimal" min="0" step="0.25" value="1.5" /><span class="suffix">%</span></div>
+          <span class="hint">Title, doc stamps, and fees — typically 1–2% in Florida.</span>
+        </div>
+        <div class="field">
+          <label for="s-other">Other seller costs</label>
+          <div class="input-wrap has-prefix"><span class="prefix">$</span><input type="number" id="s-other" inputmode="decimal" min="0" step="100" value="0" /></div>
+          <span class="hint">Repairs, credits to the buyer, staging — anything else coming out.</span>
+        </div>
+      </form>
+      <div class="results" aria-live="polite">
+        <h3>Estimated net proceeds</h3>
+        <div class="big-number" id="s-net">$0</div>
+        <div class="big-label">what you keep at closing — an estimate</div>
+        <ul class="breakdown">
+          <li><span>Sale price</span><span id="s-price-out">$0</span></li>
+          <li><span>Commission</span><span id="s-commission-out">$0</span></li>
+          <li><span>Seller closing costs</span><span id="s-closing-out">$0</span></li>
+          <li><span>Other seller costs</span><span id="s-other-out">$0</span></li>
+          <li><span>Mortgage payoff</span><span id="s-payoff-out">$0</span></li>
+          <li class="total"><span>Estimated net proceeds</span><span id="s-net-2">$0</span></li>
+        </ul>
+        <p class="note">This is an estimate — your actual proceeds depend on your payoff figure, prorations, and the final closing statement.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="disclaimer">
+    <strong>Please note:</strong> These calculators provide estimates only and are not financial, tax, or legal advice. Interest rates change daily, and property taxes, insurance, and HOA fees vary by property and change over time — Florida insurance and tax bills especially. Lender approval depends on your full financial picture. Talk to Ramone for exact numbers on a real home before you make an offer or list.
+  </div>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">Want exact numbers for a <em>real home?</em></h2>
+    <p>Bring an address — or just your budget — and get a real payment breakdown, a lender-ready affordability check, and a straight answer on what a sale would net you.</p>
+    <div class="cta-actions">
+      <a class="btn btn-cyan" href="https://appointments.ramonewalker.com/">Book a Consultation</a>
+      <a class="btn btn-outline" href="https://wa.me/19546962732">WhatsApp 954-696-2732</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://ramonemiami.com/">Home</a>
+      <a href="https://ramonemiami.com/about.html">About</a>
+      <a href="https://ramonemiami.com/privacy.html">Privacy</a>
+      <a href="https://ramonemiami.com/terms.html">Terms</a>
+      <a href="https://ramonemiami.com/real-estate-calculators.html">Real Estate Calculators</a>
+      <a href="https://mistylakecondo.com/">Misty Lake Homes for Sale</a>
+      <a href="https://directory.ochilink.com/">Association Directory</a>
+      <a href="https://ochilink.com/rental-application/">Rental Application</a>
+      <a href="https://support.ochilink.com/#contact">Contact Support</a>
+    </nav>
+    <div class="footer-meta">
+      Ramone Miami · Ramone Walker, Realtor® · United Realty Group · 954-696-2732<br />
+      Powered by <a href="https://ochilink.com">Ochilink</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var usd = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+  var usdCents = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:2});
+  function num(id){
+    var el = document.getElementById(id);
+    var v = parseFloat(el && el.value);
+    return isFinite(v) && v > 0 ? v : 0;
+  }
+  function set(id, text){ var el = document.getElementById(id); if(el) el.textContent = text; }
+  // Monthly principal & interest for a fully amortizing loan.
+  function piPayment(loan, annualRatePct, years){
+    var n = years * 12;
+    if(loan <= 0 || n <= 0) return 0;
+    var r = (annualRatePct / 100) / 12;
+    if(r === 0) return loan / n;
+    var f = Math.pow(1 + r, n);
+    return loan * r * f / (f - 1);
+  }
+  function monthlyFactor(annualRatePct, years){
+    var n = years * 12;
+    var r = (annualRatePct / 100) / 12;
+    if(r === 0) return 1 / n;
+    var f = Math.pow(1 + r, n);
+    return r * f / (f - 1);
+  }
+
+  /* ---------- 1. Mortgage ---------- */
+  var taxesEdited = false;
+  var taxesEl = document.getElementById("m-taxes");
+  var taxesReset = document.getElementById("m-taxes-reset");
+  taxesEl.addEventListener("input", function(){
+    taxesEdited = true;
+    taxesReset.hidden = false;
+  });
+  taxesReset.addEventListener("click", function(){
+    taxesEdited = false;
+    taxesReset.hidden = true;
+    calcMortgage();
+  });
+  function calcMortgage(){
+    var price = num("m-price");
+    var downPct = Math.min(num("m-down-pct"), 100);
+    var rate = num("m-rate");
+    var term = parseInt(document.getElementById("m-term").value, 10) || 30;
+    if(!taxesEdited){
+      taxesEl.value = Math.round(price * 0.011);
+    }
+    var taxesAnnual = num("m-taxes");
+    var insAnnual = num("m-insurance");
+    var hoa = num("m-hoa");
+    var down = price * downPct / 100;
+    var loan = Math.max(price - down, 0);
+    var pi = piPayment(loan, rate, term);
+    var taxMo = taxesAnnual / 12;
+    var insMo = insAnnual / 12;
+    var total = pi + taxMo + insMo + hoa;
+    set("m-down-dollar", usd.format(down));
+    set("m-loan", usd.format(loan));
+    set("m-pi", usdCents.format(pi));
+    set("m-tax-mo", usdCents.format(taxMo));
+    set("m-ins-mo", usdCents.format(insMo));
+    set("m-hoa-out", usdCents.format(hoa));
+    set("m-total", usdCents.format(total));
+    set("m-total-2", usdCents.format(total));
+    function pct(v){ return total > 0 ? (v / total * 100).toFixed(2) + "%" : "0%"; }
+    document.getElementById("bar-pi").style.width = pct(pi);
+    document.getElementById("bar-tax").style.width = pct(taxMo);
+    document.getElementById("bar-ins").style.width = pct(insMo);
+    document.getElementById("bar-hoa").style.width = pct(hoa);
+  }
+  document.getElementById("mortgage-form").addEventListener("input", calcMortgage);
+  document.getElementById("mortgage-form").addEventListener("change", calcMortgage);
+  document.getElementById("mortgage-form").addEventListener("submit", function(e){ e.preventDefault(); });
+
+  /* ---------- 2. Affordability ---------- */
+  function calcAffordability(){
+    var income = num("a-income");
+    var debts = num("a-debts");
+    var down = num("a-down");
+    var rate = num("a-rate");
+    var term = parseInt(document.getElementById("a-term").value, 10) || 30;
+    var grossMo = income / 12;
+    var frontCap = grossMo * 0.28;                 // 28% housing rule
+    var backCap = Math.max(grossMo * 0.36 - debts, 0); // 36% total-debt rule
+    var maxHousing = Math.min(frontCap, backCap);
+    var binding = backCap < frontCap ? "36% total-debt rule" : "28% housing rule";
+    // Solve price consistently: maxHousing = (price - down) * f + price * (0.011/12) + 300
+    var f = monthlyFactor(rate, term);
+    var t = 0.011 / 12;
+    var price = 0, loan = 0, piBudget = 0, ti = 0;
+    if(maxHousing > 300){
+      price = (maxHousing - 300 + down * f) / (f + t);
+      loan = Math.max(price - down, 0);
+      piBudget = loan * f;
+      ti = price * t + 300;
+      // Recompute so the displayed pieces sum exactly to the max payment.
+      piBudget = Math.max(maxHousing - ti, 0);
+    } else {
+      price = down; loan = 0; piBudget = 0; ti = maxHousing;
+    }
+    set("a-price", usd.format(price));
+    set("a-price-2", usd.format(price));
+    set("a-max-payment", usdCents.format(maxHousing));
+    set("a-pi-budget", usdCents.format(piBudget));
+    set("a-ti", usdCents.format(ti));
+    set("a-loan", usd.format(loan));
+    set("a-down-out", usd.format(down));
+    set("a-rule-note", "Your payment is set by the " + binding + " (" +
+      usdCents.format(binding === "28% housing rule" ? frontCap : backCap) +
+      "/mo). Taxes estimated at 1.1% of the home price per year, insurance at $300/mo — HOA fees, if any, would lower the price you can carry.");
+  }
+  document.getElementById("affordability-form").addEventListener("input", calcAffordability);
+  document.getElementById("affordability-form").addEventListener("change", calcAffordability);
+  document.getElementById("affordability-form").addEventListener("submit", function(e){ e.preventDefault(); });
+
+  /* ---------- 3. Seller net proceeds ---------- */
+  function calcSeller(){
+    var price = num("s-price");
+    var payoff = num("s-payoff");
+    var commission = price * num("s-commission") / 100;
+    var closing = price * num("s-closing") / 100;
+    var other = num("s-other");
+    var net = price - payoff - commission - closing - other;
+    set("s-price-out", usd.format(price));
+    set("s-commission-out", "− " + usd.format(commission));
+    set("s-closing-out", "− " + usd.format(closing));
+    set("s-other-out", "− " + usd.format(other));
+    set("s-payoff-out", "− " + usd.format(payoff));
+    set("s-net", usd.format(net));
+    set("s-net-2", usd.format(net));
+  }
+  document.getElementById("seller-form").addEventListener("input", calcSeller);
+  document.getElementById("seller-form").addEventListener("change", calcSeller);
+  document.getElementById("seller-form").addEventListener("submit", function(e){ e.preventDefault(); });
+
+  calcMortgage();
+  calcAffordability();
+  calcSeller();
+})();
+</script>
+</body>
+</html>
